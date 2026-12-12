@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Church Digital Signage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: black;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <iframe id="slideshow" allowfullscreen></iframe>
+
+    <script>
+        // GOOGLE SLIDES URL
+        var slidesURL = "https://docs.google.com/presentation/d/e/2PACX-1vQC3bPfb0ROru_fg_LrC0mrGvoF6YlGJJu2JdZmdkxiCFn0RmTwZjLuLObiXc-J9lkz1RoIKYUxcuMs/pub?start=true&loop=true&delayms=15000";
+
+        // REFRESH INTERVAL (MINUTES)
+        var refreshMinutes = 5;
+
+        function refreshSlides() {
+            var separator = slidesURL.indexOf("?") >= 0 ? "&" : "?";
+
+            document.getElementById("slideshow").src =
+                slidesURL + separator + "refresh=" + Date.now();
+        }
+
+        refreshSlides();
+
+        setInterval(refreshSlides, refreshMinutes * 60000);
+    </script>
+</body>
+</html>
