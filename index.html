@@ -1,4 +1,4 @@
-<!-- Church Digital Signage -->
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -16,6 +16,7 @@
         }
 
         iframe {
+            display: block;
             width: 100%;
             height: 100%;
             border: none;
@@ -28,20 +29,20 @@
 
     <script>
         // GOOGLE SLIDES URL
-        var slidesURL = "https://docs.google.com/presentation/d/e/2PACX-1vQC3bPfb0ROru_fg_LrC0mrGvoF6YlGJJu2JdZmdkxiCFn0RmTwZjLuLObiXc-J9lkz1RoIKYUxcuMs/pub?start=true&loop=true&delayms=15000";
+        var slidesURL = "https://docs.google.com/presentation/d/e/2PACX-1vQC3bPfb0ROru_fg_LrC0mrGvoF6YlGJJu2JdZmdkxiCFn0RmTwZjLuLObiXc-J9lkz1RoIKYUxcuMs/embed?start=true&loop=true&delayms=15000";
 
         // REFRESH INTERVAL (MINUTES)
         var refreshMinutes = 5;
 
         function refreshSlides() {
-            var separator = slidesURL.indexOf("?") >= 0 ? "&" : "?";
-
             document.getElementById("slideshow").src =
-                slidesURL + separator + "refresh=" + Date.now();
+                slidesURL + "&refresh=" + Date.now();
         }
 
+        // Load presentation immediately
         refreshSlides();
 
+        // Automatically refresh presentation
         setInterval(refreshSlides, refreshMinutes * 60000);
     </script>
 </body>
